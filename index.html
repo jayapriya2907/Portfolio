@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayapriya V | Portfolio</title>
+
+    <style>
+        /* BASIC STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --card: #121a2d;
+            --text: #ffffff;
+            --accent: #66e3ff;
+            --muted: #a7b5cc;
+        }
+
+        body.light {
+            --bg: #f4f7ff;
+            --card: #ffffff;
+            --text: #17213a;
+            --muted: #5b6880;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: var(--card);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 20px 0;
+            border-bottom: 1px solid #ffffff20;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--accent);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: slideIn 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero h2 {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--muted);
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: var(--accent);
+            color: #08101e;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .profile {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #66e3ff, #9b8cff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 70px;
+            font-weight: bold;
+            color: #0b1020;
+            border: 8px solid var(--card);
+            box-shadow: 0 0 40px #66e3ff30;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        /* COMMON SECTIONS */
+        section {
+            padding: 80px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ffffff15;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        /* EDUCATION */
+        .education h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* SKILLS */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 10px;
+            background: #ffffff20;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #66e3ff, #9b8cff);
+            border-radius: 20px;
+            transition: width 1.5s;
+        }
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .project h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .project p {
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #66e3ff20;
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            color: var(--muted);
+        }
+
+        .contact-info a {
+            color: var(--accent);
+        }
+
+        form {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ffffff25;
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        #formMessage {
+            color: var(--accent);
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--card);
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+        }
+
+        /* ANIMATIONS */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 800px) {
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: center;
+                text-align: center;
+                padding: 50px 0;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .projects {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .skills,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .profile {
+                width: 180px;
+                height: 180px;
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">Jayapriya</div>
+
+            <nav>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="theme-btn" id="themeBtn">
+                Theme
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <div class="container">
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p>WELCOME TO MY PORTFOLIO</p>
+
+                <h1>Hi, I'm <span>Jayapriya V</span></h1>
+
+                <h2>I'm a <span id="typing">CSE Student</span></h2>
+
+                <p>
+                    I am a Computer Science and Engineering student
+                    interested in web development, application development,
+                    and modern technologies.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="btn">
+                        View Projects
+                    </a>
+
+                    <a href="#contact" class="btn">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile">
+                JV
+            </div>
+
+        </section>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container reveal">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <div class="card">
+                <p>
+                    I am a Pursuing Computer Science and Engineering
+                    student who enjoys learning new technologies and
+                    creating useful web applications.
+
+                    I am currently developing my skills in HTML, CSS,
+                    JavaScript, Java, Python, and MySQL.
+
+                    My goal is to become a skilled developer and build
+                    creative solutions for real-world problems.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="container reveal">
+
+            <h2 class="section-title">
+                My <span>Education</span>
+            </h2>
+
+            <div class="card education">
+                <h3>B.E. Computer Science and Engineering</h3>
+                <p>College: Sri Shakthi Institute Of Engineering And Technology</p>
+                <p>Year: II Year</p>
+                <p>Place: Coimbatore</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container reveal">
+
+            <h2 class="section-title">
+                Technical <span>Skills</span>
+            </h2>
+
+            <div class="card skills">
+
+                <div>
+                    <div class="skill-name">
+                        <span>HTML</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" data-width="85%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="skill-name">
+                        <span>CSS</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" data-width="75%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="skill-name">
+                        <span>Java</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" data-width="60%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="skill-name">
+                        <span>Python</span>
+                        <span>55%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" data-width="55%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="skill-name">
+                        <span>MySQL</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" data-width="65%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span>45%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" data-width="45%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container reveal">
+
+            <h2 class="section-title">
+                My <span>Projects</span>
+            </h2>
+
+            <div class="projects">
+
+                <div class="card project">
+                    <div class="project-icon">🚌</div>
+                    <h3>SmartBus Tracking</h3>
+                    <p>
+                        College bus tracking system using GPS,
+                        API, and database technology to help
+                        students view the latest bus location.
+                    </p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">Maps API</span>
+                </div>
+
+                <div class="card project">
+                    <div class="project-icon">🏠</div>
+                    <h3>Home Appliances Management</h3>
+                    <p>
+                        Web application for managing home
+                        appliance products and organizing
+                        product information.
+                    </p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">MySQL</span>
+                </div>
+
+                <div class="card project">
+                    <div class="project-icon">🚆</div>
+                    <h3>RailConnect</h3>
+                    <p>
+                        Railway booking and management system
+                        with passenger and train information.
+                    </p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                </div>
+
+                <div class="card project">
+                    <div class="project-icon">🎬</div>
+                    <h3>Movie Ticket Booking</h3>
+                    <p>
+                        Movie booking application with movie
+                        details, show timings, seat selection,
+                        and booking management.
+                    </p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+               
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container reveal">
+
+            <h2 class="section-title">
+                Contact <span>Me</span>
+            </h2>
+
+            <div class="contact-box">
+
+                <div class="contact-info">
+                    <div class="card">
+                        <h3>Let's Connect!</h3>
+
+                        <p>
+                            Email:
+                            <a href="mailto:jayapriyavengatesan@gmail.com">
+                                jayapriyavengatesan@gmail.com
+                            </a>
+                        </p>
+
+                        <p>
+                            GitHub:
+                            <a href="https://github.com/jayapriya2907"
+                               target="_blank">
+                                https://github.com/jayapriya2907
+                            </a>
+                        </p>
+
+                        <p>
+                            LinkedIn:
+                            <a href="https://www.linkedin.com/in/jayapriya-vengatesan-98142a398"
+                               target="_blank">
+                                https://www.linkedin.com/in/jayapriya-vengatesan-98142a398
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <form id="contactForm">
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Your Name"
+                           required>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Your Email"
+                           required>
+
+                    <textarea id="message"
+                              placeholder="Your Message"
+                              required
+                              minlength="10"></textarea>
+
+                    <button type="submit" class="btn">
+                        Send Message
+                    </button>
+
+                    <p id="formMessage"></p>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © <span id="year"></span> Jayapriya V.
+            Designed with HTML, CSS & JavaScript.
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Dark and light theme
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function () {
+            document.body.classList.toggle("light");
+
+            if (document.body.classList.contains("light")) {
+                themeBtn.textContent = "☀️ Light";
+            } else {
+                themeBtn.textContent = "🌙 Dark";
+            }
+        });
+
+        // Typing animation
+        const words = [
+            "CSE Student",
+            "Web Developer"        
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typingEffect() {
+            const currentWord = words[wordIndex];
+            const typing = document.getElementById("typing");
+
+            typing.textContent =
+                currentWord.substring(0, charIndex);
+
+            if (!deleting && charIndex < currentWord.length) {
+                charIndex++;
+                setTimeout(typingEffect, 100);
+            }
+            else if (!deleting) {
+                deleting = true;
+                setTimeout(typingEffect, 1000);
+            }
+            else if (charIndex > 0) {
+                charIndex--;
+                setTimeout(typingEffect, 50);
+            }
+            else {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(typingEffect, 300);
+            }
+        }
+
+        typingEffect();
+
+        // Skill progress animation
+        const skillBars = document.querySelectorAll(".progress-bar");
+
+        const skillObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.width =
+                        entry.target.getAttribute("data-width");
+
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        skillBars.forEach(function (bar) {
+            skillObserver.observe(bar);
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach(function (element) {
+            revealObserver.observe(element);
+        });
+
+        // Contact form validation
+        document.getElementById("contactForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                if (name === "" || email === "" || message.length < 10) {
+                    document.getElementById("formMessage").textContent =
+                        "Please enter all details correctly.";
+                    return;
+                }
+
+                const subject = encodeURIComponent(
+                    "Portfolio Message from " + name
+                );
+
+                const body = encodeURIComponent(
+                    "Name: " + name +
+                    "\nEmail: " + email +
+                    "\nMessage: " + message
+                );
+
+                document.getElementById("formMessage").textContent =
+                    "Opening your email application...";
+
+                window.location.href =
+                    "mailto:jayapriyavengatesan@gmail.com?subject="
+                    + subject + "&body=" + body;
+            });
+
+        // Automatic current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
