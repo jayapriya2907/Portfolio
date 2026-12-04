@@ -1,4 +1,4 @@
-# Personal Portfolio Website – Project Documentation
+**# Personal Portfolio Website **
 
 ## 1. Project Overview
 
